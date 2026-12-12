@@ -1,0 +1,64 @@
+matricules = []
+noms = []
+prenoms = []
+ages = []
+filieres = []
+
+def ajouter_etudiant():
+    matricule = input("Matricule : ").strip()
+    nom = input("Nom : ").strip()
+    prenom = input("Prénom : ").strip()
+    age_saisi = input("Âge : ").strip()
+    filiere = input("Filière : ").strip()
+
+    if not age_saisi.isdigit():
+        print("Erreur : l'âge doit être un nombre.")
+        return
+    age = int(age_saisi)
+
+    if age < 16:
+        print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
+        return
+
+    if matricule in matricules:
+        print("Erreur : ce matricule existe déjà.")
+        return
+
+    matricules.append(matricule)
+    noms.append(nom.upper())
+    prenoms.append(prenom.capitalize())
+    ages.append(age)
+    filieres.append(filiere)
+    print("\nÉtudiant enregistré avec succès !")
+
+    print("-" * 40)
+    print(f"Matricule : {matricule}")
+    print(f"Nom       : {nom.upper()}")
+    print(f"Prénom    : {prenom.capitalize()}")
+    print(f"Âge       : {age} ans")
+    print(f"Filière   : {filiere}")
+    print("-" * 40)
+
+choix = ""
+while choix != "7":
+    print("\n" + "=" * 40)
+    print("        GESTION DES ETUDIANTS")
+    print("=" * 40)
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("=" * 40)
+    choix = input("Votre choix : ").strip()
+
+    if choix == "1":
+        ajouter_etudiant()
+    elif choix in ["2", "3", "4", "5", "6"]:
+        print("Fonctionnalité à venir.")
+    elif choix == "7":
+        print("Au revoir !")
+    else:
+        print("Choix invalide, entrez un nombre entre 1 et 7.")
