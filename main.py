@@ -62,3 +62,21 @@ while choix != "7":
         print("Au revoir !")
     else:
         print("Choix invalide, entrez un nombre entre 1 et 7.")
+            matricules.append(matricule)
+    noms.append(nom.upper())
+    prenoms.append(prenom.capitalize())
+    ages.append(age)
+    filieres.append(filiere)
+
+    # Partie 3 : dictionnaire pour stocker les infos de l'étudiant
+    etudiant = {
+        "matricule": matricule,
+        "nom": nom.upper(),
+        "prenom": prenom.capitalize(),
+        "age": age,
+        "filiere": filiere
+    }
+    print(etudiant)
+
+    print("\nÉtudiant enregistré avec succès !")
+    ...
