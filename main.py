@@ -1,3 +1,4 @@
+FILIERES_EXISTANTES = ("GELO", "SRT", "DevWeb")
 matricules = []
 noms = []
 prenoms = []
@@ -9,6 +10,10 @@ def ajouter_etudiant():
     nom = input("Nom : ").strip()
     prenom = input("Prénom : ").strip()
     age_saisi = input("Âge : ").strip()
+        print("\nFilières disponibles :")
+    for f in FILIERES_EXISTANTES:
+        print("-", f)
+    print("Nombre de filières :", len(FILIERES_EXISTANTES))
     filiere = input("Filière : ").strip()
 
     if not age_saisi.isdigit():
@@ -23,7 +28,9 @@ def ajouter_etudiant():
     if matricule in matricules:
         print("Erreur : ce matricule existe déjà.")
         return
-
+    if filiere not in FILIERES_EXISTANTES:
+        print("Erreur : cette filière n'existe pas.")
+        return
     matricules.append(matricule)
     noms.append(nom.upper())
     prenoms.append(prenom.capitalize())
