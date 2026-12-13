@@ -90,6 +90,7 @@ while choix != "7":
             for i in range(int(nombre_saisi)):
                 print(f"\n--- Étudiant {i + 1} ---")
                 ajouter_etudiant()
+
     elif choix == "2":
         if len(etudiants) == 0:
             print("Aucun étudiant enregistré.")
@@ -97,7 +98,78 @@ while choix != "7":
             for e in etudiants:
                 print(f"{e['matricule']} | {e['nom']} {e['prenom']} | {e['age']} ans | {e['filiere']}")
             print("Nombre total d'étudiants :", len(etudiants))
-    elif choix in ["3", "4", "5", "6"]:
+
+            # 11g : trier selon un critère choisi
+            reponse = input("\nTrier la liste ? (o/n) : ").strip().lower()
+            if reponse == "o":
+                print("Trier par : 1. nom  2. âge  3. matricule")
+                critere_choisi = input("Critère : ").strip()
+                if critere_choisi == "1":
+                    critere = "nom"
+                elif critere_choisi == "2":
+                    critere = "age"
+                elif critere_choisi == "3":
+                    critere = "matricule"
+                else:
+                    critere = ""
+                    print("Critère invalide.")
+
+                if critere != "":
+                    # copie de la liste pour ne pas changer l'ordre d'origine
+                    etudiants_tries = etudiants[:]
+                    n = len(etudiants_tries)
+                    for i in range(n - 1):
+                        for j in range(n - 1 - i):
+                            if etudiants_tries[j][critere] > etudiants_tries[j + 1][critere]:
+                                etudiants_tries[j], etudiants_tries[j + 1] = etudiants_tries[j + 1], etudiants_tries[j]
+
+                    print(f"\nListe triée par {critere} :")
+                    for e in etudiants_tries:
+                        print(f"{e['matricule']} | {e['nom']} {e['prenom']} | {e['age']} ans | {e['filiere']}")
+
+    elif choix == "3":
+        print("\n1. Rechercher par matricule")
+        print("2. Afficher un étudiant par son indice")
+        print("3. Vérifier si un étudiant est dans la liste")
+        sous_choix = input("Votre choix : ").strip()
+
+        if sous_choix == "1":
+            # 11d : recherche par matricule
+            recherche = input("Matricule recherché : ").strip()
+            trouve = False
+            for e in etudiants:
+                if e["matricule"] == recherche:
+                    print("Étudiant trouvé :")
+                    print(f"{e['matricule']} | {e['nom']} {e['prenom']} | {e['age']} ans | {e['filiere']}")
+                    trouve = True
+            if not trouve:
+                print("Aucun étudiant avec ce matricule.")
+
+        elif sous_choix == "2":
+            # 11e : afficher par indice
+            indice_saisi = input("Indice dans la liste (0 pour le premier) : ").strip()
+            if not indice_saisi.isdigit():
+                print("Erreur : l'indice doit être un nombre.")
+            else:
+                indice = int(indice_saisi)
+                if indice < len(etudiants):
+                    e = etudiants[indice]
+                    print(f"{e['matricule']} | {e['nom']} {e['prenom']} | {e['age']} ans | {e['filiere']}")
+                else:
+                    print("Indice invalide : il n'y a que", len(etudiants), "étudiant(s).")
+
+        elif sous_choix == "3":
+            # 11f : vérifier l'appartenance à la liste
+            recherche = input("Matricule à vérifier : ").strip()
+            if recherche in matricules:
+                print("Cet étudiant appartient à la liste.")
+            else:
+                print("Cet étudiant n'est pas dans la liste.")
+
+        else:
+            print("Choix invalide.")
+
+    elif choix in ["4", "5", "6"]:
         print("Fonctionnalité à venir.")
     elif choix == "7":
         print("Au revoir !")
